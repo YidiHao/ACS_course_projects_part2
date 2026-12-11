@@ -1,0 +1,58 @@
+{
+  "hw": {
+    "page_size": 4096,
+    "line_size": 64,
+    "local_capacity_ratio": 0.25,
+    "lat_local_ns": 100.0,
+    "lat_remote_ns": 250.0,
+    "bw_local_GBps": 150.0,
+    "bw_remote_GBps": 32.0,
+    "queue_kappa": 0.1,
+    "rho_max": 0.95,
+    "mig_bw_GBps": 8.0,
+    "mig_stall_ns": 500.0,
+    "max_backlog_ns": 2000000.0
+  },
+  "app": {
+    "n_threads": 16,
+    "cpu_ns_per_req": 50.0,
+    "acc_per_req": 4
+  },
+  "sim": {
+    "epoch_reqs": 50000,
+    "seed": 1
+  },
+  "workload": {
+    "kind": "stable",
+    "footprint_bytes": 268435456,
+    "n_requests": 4000000,
+    "obj_mean_bytes": 32768,
+    "obj_sigma": 1.0,
+    "obj_min_bytes": 4096,
+    "obj_max_bytes": 1048576,
+    "zipf_alpha": 0.9,
+    "phase_reqs": 1000000,
+    "scan_frac": 0.25,
+    "seed": 7
+  },
+  "policies": {
+    "static": {},
+    "static-oracle": {},
+    "count": {
+      "theta": 8
+    },
+    "recency": {},
+    "hysteresis": {
+      "theta_hi": 16.0,
+      "theta_lo": 4.0,
+      "gamma": 0.5
+    },
+    "payback": {
+      "horizon": 8.0,
+      "gamma": 0.5,
+      "stall_frac": 0.1,
+      "bw_frac": 0.5
+    },
+    "oracle": {}
+  }
+}
